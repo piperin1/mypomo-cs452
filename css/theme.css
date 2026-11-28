@@ -1,0 +1,7 @@
+/* CSS custom properties: --primary, --secondary, --accent, --text, --font-display, --font-body */
+:root {
+  --primary: #2E3A2F;
+  --secondary: #4F6B52;
+  --accent: #E8B04B;
+  --text: #F5F1E8;
+}
