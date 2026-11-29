@@ -1,1 +1,181 @@
-/* Settings panel: colors, fonts, music, scenes, timer lengths */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgb(0 0 0 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+.backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+.settings-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 11;
+  width: min(100vw, 26rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: -12px 0 40px rgb(0 0 0 / 0.25);
+  transform: translateX(105%);
+  visibility: hidden;
+  transition: transform 300ms cubic-bezier(.2,.8,.2,1), visibility 0s linear 300ms, background-color var(--theme-ease), color var(--theme-ease);
+}
+.settings-panel.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform 300ms cubic-bezier(.2,.8,.2,1), visibility 0s, background-color var(--theme-ease), color var(--theme-ease);
+}
+.settings-panel .icon-btn:hover { background: color-mix(in srgb, var(--on-secondary) 12%, transparent); }
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem 0.5rem 1.5rem;
+}
+
+.settings-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--on-secondary) 14%, transparent);
+}
+.settings-section:last-child { border-bottom: none; }
+.settings-section h3 { font-size: 1.05rem; }
+
+.settings-label, .settings-hint { margin: 0; font-size: 0.85rem; opacity: 0.75; }
+
+.settings-message { margin: 0; font-size: 0.85rem; min-height: 0; }
+.settings-message:empty { display: none; }
+.settings-message[data-kind="error"] { color: color-mix(in srgb, #e5484d 70%, var(--on-secondary)); }
+
+.settings-warnings p {
+  margin: 0;
+  font-size: 0.8rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--on-secondary) 10%, transparent);
+}
+.swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+}
+.swatch:hover { background: color-mix(in srgb, var(--on-secondary) 8%, transparent); }
+.swatch.is-active { border-color: var(--accent); }
+.swatch-colors { display: flex; width: 100%; height: 2rem; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.swatch-colors i { flex: 1; }
+.swatch-colors i:first-child { flex: 2; }
+.swatch-name { font-size: 0.75rem; }
+
+.color-row { display: flex; gap: 1rem; }
+.color-field { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; font-size: 0.8rem; }
+.color-field input {
+  width: 3rem; height: 3rem;
+  padding: 0;
+  border: 2px solid color-mix(in srgb, var(--on-secondary) 25%, transparent);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.color-field input::-webkit-color-swatch-wrapper { padding: 0; }
+.color-field input::-webkit-color-swatch { border: none; border-radius: 50%; }
+.color-field input::-moz-color-swatch { border: none; border-radius: 50%; }
+.font-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.font-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.6rem 0.25rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--on-secondary) 7%, transparent);
+}
+.font-card:hover { background: color-mix(in srgb, var(--on-secondary) 12%, transparent); }
+.font-card.is-active { border-color: var(--accent); }
+.font-sample { font-size: 1.5rem; font-weight: 300; line-height: 1.2; }
+.font-name { font-size: 0.7rem; opacity: 0.75; text-align: center; }
+
+/* form fields */
+.field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.field input[type="number"], .field select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--on-secondary) 22%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.field select option, .field select optgroup { background: var(--secondary); color: var(--on-secondary); }
+.field input[type="range"] { flex: 1; accent-color: var(--accent); }
+.field output { min-width: 3ch; font-variant-numeric: tabular-nums; font-size: 0.8rem; }
+
+.inline { display: flex; align-items: center; gap: 0.5rem; }
+.inline select { flex: 1; }
+
+.check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; cursor: pointer; }
+.check input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+
+.small-btn, .upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--on-secondary) 25%, transparent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.small-btn:hover, .upload-btn:hover { background: color-mix(in srgb, var(--on-secondary) 10%, transparent); }
+.small-btn.danger { border-color: color-mix(in srgb, #e5484d 55%, transparent); }
+
+.upload-btn {
+  align-self: flex-start;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+.upload-btn:hover { background: var(--accent); filter: brightness(1.06); }
+.upload-btn:focus-within { outline: 2px solid var(--on-secondary); outline-offset: 2px; }
+
+.button-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.track-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--on-secondary) 7%, transparent);
+  font-size: 0.85rem;
+}
+.track.empty { opacity: 0.7; }
+.track-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-size { opacity: 0.65; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+.usage { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.75rem; opacity: 0.8; }
+.usage-bar { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--on-secondary) 15%, transparent); overflow: hidden; }
+.usage-bar i { display: block; height: 100%; background: var(--accent); }
