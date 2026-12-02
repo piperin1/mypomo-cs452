@@ -1,5 +1,4 @@
 import { FONTS, fontUrl } from './config/fonts.js';
-// These functions are developed with the assistance of AI
 const DARK_TEXT = '#1B1B1F';
 const LIGHT_TEXT = '#FAF8F3';
 

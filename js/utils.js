@@ -1,4 +1,7 @@
+// Shared helper functions, engineered with AI
+
 export const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
 export function deepMerge(base, override) {
   const out = structuredClone(base);
   if (!isObject(override)) return out;
@@ -7,7 +10,7 @@ export function deepMerge(base, override) {
     const b = base[key];
     const o = override[key];
     if (isObject(b) && isObject(o) && Object.keys(b).length) out[key] = deepMerge(b, o);
-    else if (isObject(b) && isObject(o)) out[key] = structuredClone(o);
+    else if (isObject(b) && isObject(o)) out[key] = structuredClone(o);  
     else if (o !== undefined && typeof o === typeof b) out[key] = o;
   }
   return out;
@@ -23,6 +26,7 @@ export function formatTime(ms) {
 
 export const uid = () =>
   (crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
+
 export function dayKey(date) {
   const d = new Date(date);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -44,7 +48,8 @@ export function h(tag, attrs = {}, ...children) {
     else if (k === 'style' && isObject(v)) Object.assign(el.style, v);
     else if (k in el && typeof v !== 'string') el[k] = v;
     else el.setAttribute(k, v === true ? '' : v);
-  } for (const c of children.flat()) {
+  }
+  for (const c of children.flat()) {
     if (c == null || c === false) continue;
     el.append(c instanceof Node ? c : document.createTextNode(String(c)));
   }
