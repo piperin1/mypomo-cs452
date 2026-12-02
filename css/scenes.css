@@ -1,0 +1,7 @@
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+.scene-canvas.is-visible { opacity: 1; }
