@@ -24,8 +24,11 @@ export const DEFAULT_PREFS = {
     endSound: 'chime',
     sfxVolume: 0.7,
   },
+  companion: 'cat',        
   scene: {
-    id: 'none',
-    enabled: false,
+    id: 'none',           
+    intensity: 'medium',  
+    sound: true,            
+    soundVolume: 0.4,
   },
 };

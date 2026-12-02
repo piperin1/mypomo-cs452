@@ -1,7 +1,3 @@
-// Built-in sound effects for timer start/end.
-// Drop matching .mp3 files into assets/audio/sfx/. Until a file exists,
-// the app synthesizes a fallback tone (`tones` = frequencies in Hz).
-
 export const SOUNDS = [
   { id: 'none',     name: 'None',      file: null,                              tones: [] },
   { id: 'chime',    name: 'Chime',     file: 'assets/audio/sfx/chime.mp3',      tones: [880, 1320] },
