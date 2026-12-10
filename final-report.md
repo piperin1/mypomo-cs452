@@ -2,8 +2,12 @@
 ## Summary
 MyPomo hinges on the **Pomodoro Technique**, which typically breaks work into 25-minute intervals with 5-minute breaks. In the past, I've used pomodoro timers to better manage my workflow and motivation—but I wanted more flexibility and customization options. MyPomo solves this problem by allowing users to customize their own pomodoro timer, including interval and break times, themes, and music. As a web application, MyPomo can be accessed by anyone with an internet connection. 
 ### Architecture
-![MyPomo system layout](./mypomo_layout.png)
+![MyPomo system layout](./mypomo_layout2.png)
+
 ### Demo
+*Note: If the video does not render, it may be downloaded if desired.*
+https://github.com/piperin1/mypomo-cs452/blob/main/mypomo-demo.mp4
+
 ## Learning Takeaways
 - Browser storage, while seemingly limited, provides extensive customization opportunities and local file storage. While it is not synchronous across devices, browser storage is surprisingly portable when employing .JSON exports.
 - 
