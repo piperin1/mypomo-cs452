@@ -57,8 +57,20 @@ function migrate(fromVersion) {
 }
 
 // prefs
+const SOURCE_KINDS = ['none', 'builtin', 'upload'];
+function mergePrefs(saved) {
+  const prefs = deepMerge(DEFAULT_PREFS, isObject(saved) ? saved : {});
+  const src = saved?.audio?.source;
+  if (isObject(src) && SOURCE_KINDS.includes(src.kind)) {
+    prefs.audio.source = src.kind !== 'none' && typeof src.trackId === 'string'
+      ? { kind: src.kind, trackId: src.trackId }
+      : { kind: 'none' };
+  }
+  return prefs;
+}
+
 export function loadPrefs() {
-  return deepMerge(DEFAULT_PREFS, read(KEYS.prefs) ?? {});
+  return mergePrefs(read(KEYS.prefs));
 }
 
 export function savePrefs(prefs) {
@@ -133,7 +145,7 @@ export function importData(text) {
     throw new Error('That export comes from a newer version of MyPomo.');
   }
 
-  const prefs = deepMerge(DEFAULT_PREFS, isObject(data.prefs) ? data.prefs : {});
+  const prefs = mergePrefs(data.prefs);
   const rawSessions = Array.isArray(data.sessions) ? data.sessions : [];
   const sessions = rawSessions.filter(isValidSession);
   const palettes = Array.isArray(data.customPalettes) ? data.customPalettes : [];

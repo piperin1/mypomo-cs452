@@ -45,16 +45,17 @@ export async function playSfx(id, volume = 0.7) {
 export class MusicPlayer {
   constructor() {
     this.el = new Audio();
-    this.el.preload = 'auto';
+    this.el.preload = 'none';
     this.el.loop = true;
     this.volume = 0.5;
     this.source = { kind: 'none' };
     this._objectUrl = null;
+    this._pendingUrl = null;     
     this._fade = null;
   }
 
   get hasSource() {
-    return this.source.kind !== 'none' && Boolean(this.el.getAttribute('src'));
+    return this.source.kind !== 'none' && Boolean(this._pendingUrl || this.el.getAttribute('src'));
   }
 
   get playing() {
@@ -69,6 +70,7 @@ export class MusicPlayer {
     this.stop();
     this._releaseUrl();
     this.el.removeAttribute('src');
+    this._pendingUrl = null;
     this.source = { kind: 'none' };
 
     let url = null;
@@ -81,8 +83,7 @@ export class MusicPlayer {
     if (!url) return source.kind === 'none';
 
     this.source = { ...source };
-    this.el.src = url;
-    this.el.load();
+    this._pendingUrl = url;
     if (wasPlaying) this.play();
     return true;
   }
@@ -98,6 +99,10 @@ export class MusicPlayer {
 
   async play({ fadeMs = 1200 } = {}) {
     if (!this.hasSource) return false;
+    if (this._pendingUrl) {
+      this.el.src = this._pendingUrl; 
+      this._pendingUrl = null;
+    }
     this._cancelFade();
     if (this.el.paused) this.el.volume = 0;
     try {
