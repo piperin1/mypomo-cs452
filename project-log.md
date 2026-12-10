@@ -9,5 +9,6 @@
 | 12/1 | Roughing out more animations, selecting tracks | 3 |
 | 12/7 | Animating rabbit | 4 |
 | 12/10 | Updating tracks, integrating rabbit animation, connecting to GitHub pages | |
+*to be updated to account for final day hours*
 
 **Current hour count: 26**
