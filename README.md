@@ -80,7 +80,7 @@ erDiagram
   }
 ```
 ## System Design
-![MyPomo system layout](./mypomo_layout.png)
+![MyPomo system layout](./mypomo_layout2.png)
 ## Daily Goals
 - Spend at least ~1hr developing MyPomo application
 - Develop with usability in mind

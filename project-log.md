@@ -8,7 +8,7 @@
 | 11/29 - 12/1 | Animating cat, integrating cat companion into code | 3 |
 | 12/1 | Roughing out more animations, selecting tracks | 3 |
 | 12/7 | Animating rabbit | 4 |
-| 12/10 | Updating tracks, integrating rabbit animation, connecting to GitHub pages | |
-*to be updated to account for final day hours*
+| 12/2, 12/5, 12/9 | Project collaboration hours, split across multiple days with multiple individuals | 3 |
+| 12/10 | Updating tracks, integrating rabbit animation, connecting to GitHub pages, creating final report | 3 |
 
-**Current hour count: 26**
+**Current hour count: 32**
