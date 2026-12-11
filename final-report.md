@@ -1,10 +1,84 @@
 # Final Project Report
 ## Summary
-MyPomo hinges on the **Pomodoro Technique**, which typically breaks work into 25-minute intervals with 5-minute breaks. In the past, I've used pomodoro timers to better manage my workflow and motivation—but I wanted more flexibility and customization options. MyPomo solves this problem by allowing users to customize their own pomodoro timer, including interval and break times, themes, and music. As a web application, MyPomo can be accessed by anyone with an internet connection. 
+MyPomo hinges on the **Pomodoro Technique**, which typically breaks work into 25-minute intervals with 5-minute breaks. In the past, I've used pomodoro timers to better manage my workflow and motivation—but I wanted more flexibility and customization options. MyPomo solves this problem by allowing users to customize their own pomodoro timer, including interval and break times, themes, and music.
 
 ### Architecture
 ![MyPomo system layout](./mypomo_layout2.png)
 
+### ERD
+```mermaid
+erDiagram
+  PALETTE |o--o{ PREFERENCES : "preset"
+  FONT ||--o{ PREFERENCES : "font"
+  SOUND ||--o{ PREFERENCES : "start/end sound"
+  SCENE ||--o{ PREFERENCES : "scene"
+  COMPANION ||--o{ PREFERENCES : "companion"
+  BUILTIN_TRACK |o--o{ PREFERENCES : "music"
+  UPLOADED_TRACK |o--o{ PREFERENCES : "music"
+ 
+  PREFERENCES {
+    string presetId FK
+    string primary
+    string secondary
+    string accent
+    string font FK
+    int workMin
+    int shortBreakMin
+    int longBreakMin
+    string sourceKind
+    string trackId FK
+    string startSound FK
+    string endSound FK
+    string sceneId FK
+    string companion FK
+  }
+  SESSION {
+    string id PK
+    string type
+    float plannedMin
+    datetime startedAt
+    datetime endedAt
+    boolean completed
+  }
+  CUSTOM_PALETTE {
+    string id PK
+    string name
+    string primary
+    string secondary
+    string accent
+  }
+  UPLOADED_TRACK {
+    string id PK
+    string name
+    int size
+    int addedAt
+    blob audio
+  }
+  PALETTE {
+    string id PK
+    string name
+  }
+  FONT {
+    string id PK
+    string name
+  }
+  SOUND {
+    string id PK
+    string file
+  }
+  SCENE {
+    string id PK
+    string name
+  }
+  COMPANION {
+    string id PK
+    int fps
+  }
+  BUILTIN_TRACK {
+    string id PK
+    string file
+  }
+```
 ### Demo
 ![MyPomo demonstration](./demo_preview.gif)     
 *Note: The video preview will not include audio. The MP4 may be downloaded if desired.*  
@@ -41,3 +115,5 @@ Though MyPomo has limited concurrency—following a "last write wins" format for
 - The preferences export serves as a manual backup
 - Even during periods of low disk space, the application asks the browser to keep stored data
 
+### Authentication
+MyPomo intentionally has no login. All data stays in the user's own browser, so there's nothing on a server to protect and no personal data is collected; the trade-off is no automatic syncing between devices, which JSON export/import partly covers.
